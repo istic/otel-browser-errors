@@ -670,7 +670,7 @@ git commit -m "Add CI workflow"
 
 **Files:**
 - Create: `.github/workflows/release.yml`
-- Create: `.github/workflows/dependabot-auto-merge.yml`
+- Create: `.github/workflows/auto-merge-dependabot.yml`
 - Create: `.github/workflows/auto-rebase-dependabot.yml`
 - Create: `.github/dependabot.yml`
 
@@ -773,7 +773,7 @@ updates:
 - [ ] **Step 5: Commit**
 
 ```bash
-git add .github/workflows/release.yml .github/workflows/dependabot-auto-merge.yml .github/workflows/auto-rebase-dependabot.yml .github/dependabot.yml
+git add .github/workflows/release.yml .github/workflows/auto-merge-dependabot.yml .github/workflows/auto-rebase-dependabot.yml .github/dependabot.yml
 git commit -m "Add release and Dependabot automerge workflows"
 ```
 
