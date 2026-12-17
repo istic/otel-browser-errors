@@ -5,6 +5,21 @@ updates:
     schedule:
       interval: "weekly"
     target-branch: "dependabot-updates"
+    # Stay on the OpenTelemetry 2.x / 0.223.x line for now.
+    # exporter-trace-otlp-http >=0.300 and resources >=3 depend on
+    # @opentelemetry/core 3.x, which needs @opentelemetry/api >=1.10.0 <1.11.0.
+    # sdk-trace-base and sdk-trace-web 2.x (the latest stable) need api <1.10.0,
+    # so mixing the two lines makes `npm ci` fail with ERESOLVE.
+    # Remove these rules, and upgrade all the OTel packages together, once
+    # sdk-trace-base and sdk-trace-web 3.x are stable on npm (right now 3.x is
+    # only a 3.0.0-development canary).
+    ignore:
+      - dependency-name: "@opentelemetry/exporter-trace-otlp-http"
+        versions: [">=0.300.0"]
+      - dependency-name: "@opentelemetry/resources"
+        versions: [">=3.0.0"]
+      - dependency-name: "@opentelemetry/api"
+        versions: [">=1.10.0"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
